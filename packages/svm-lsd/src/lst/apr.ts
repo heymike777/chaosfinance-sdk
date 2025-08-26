@@ -1,4 +1,4 @@
-import { getMint } from "@solana/spl-token";
+import { PublicKey } from "@solana/web3.js";
 import { AnchorProgram } from "../anchorProgram";
 import {
   getConnection,
@@ -8,7 +8,7 @@ import {
 } from "../provider";
 import { isEmptyString } from "../utils/commonUtil";
 import { chainAmountToHuman } from "../utils/numUtil";
-import { PublicKey } from "@solana/web3.js";
+import { getMint } from "@solana/spl-token";
 
 /**
  * Get LST APR

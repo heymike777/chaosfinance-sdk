@@ -437,10 +437,29 @@ export const getUserWithdrawInfo = async (
 
     await Promise.all(accountRequests);
 
+    const tokenProgramId = await getTokenProgramId(stakingTokenMintAddress);
+    if (!tokenProgramId) return;
+
+    const mintInfo = await getMint(
+      connection,
+      new PublicKey(stakingTokenMintAddress),
+      undefined,
+      new PublicKey(tokenProgramId)
+    );
+    if (!mintInfo) return;
+
+    const { decimals } = mintInfo;
+
     const minRemainingTime = Math.min(...remainingTimes);
     return {
-      overallAmount: chainAmountToHuman(overallWithdrawAmount.toString()),
-      claimableAmount: chainAmountToHuman(withdrawableAmount.toString()),
+      overallAmount: chainAmountToHuman(
+        overallWithdrawAmount.toString(),
+        decimals
+      ),
+      claimableAmount: chainAmountToHuman(
+        withdrawableAmount.toString(),
+        decimals
+      ),
       remainingTimeInSeconds: minRemainingTime < 0 ? 0 : minRemainingTime,
     };
   } catch (err: any) {}
